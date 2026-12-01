@@ -6,7 +6,8 @@
     BIRTHDAY: typeof BIRTHDAY !== 'undefined' ? BIRTHDAY : { month: 12, day: 11 },
     FIRST_DOOR: typeof FIRST_DOOR !== 'undefined' ? FIRST_DOOR : { month: 12, day: 1 },
     YEAR: typeof YEAR !== 'undefined' ? YEAR : 2026,
-    SCARF_COLOR: typeof SCARF_COLOR !== 'undefined' ? SCARF_COLOR : ''
+    SCARF_COLOR: typeof SCARF_COLOR !== 'undefined' ? SCARF_COLOR : '',
+    UNLOCK_ALL_DOORS: typeof UNLOCK_ALL_DOORS !== 'undefined' ? UNLOCK_ALL_DOORS : false
   };
 
   const DOOR_TITLES = {
@@ -88,7 +89,7 @@
   }
 
   function isDoorUnlocked(doorNum) {
-    if (previewAll) return true;
+    if (previewAll || CONFIG.UNLOCK_ALL_DOORS) return true;
     const today = getLocalDateParts();
     const doorEpoch = new Date(CONFIG.YEAR, CONFIG.FIRST_DOOR.month - 1, doorNum).getTime();
     return today.midnightEpoch >= doorEpoch;
@@ -462,6 +463,8 @@
       } else {
         subtitleEl.innerHTML = '<em>(December keeps glowing)</em>';
       }
+    } else if (CONFIG.UNLOCK_ALL_DOORS) {
+      subtitleEl.innerHTML = '<em>(every lantern is open for you)</em>';
     } else {
       subtitleEl.innerHTML = "<em>(today's door glows; the rest wait)</em>";
     }
