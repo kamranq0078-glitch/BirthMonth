@@ -1,0 +1,46 @@
+{
+  "doors": {
+    "3": {
+      "note": "Ainain,\nDecember arrived, and this little valley is yours.\nYou don't have to hurry through any of it.\nJust take a quiet minute, let the snow settle, and breathe.\nI'm right here, celebrating you softly every day."
+    },
+    "5": {
+      "photos": [
+        "1.jpeg",
+        "2.jpeg",
+        "3.jpeg",
+        "4.jpeg",
+        "5.jpeg",
+        "6.jpeg"
+      ]
+    },
+    "7": {
+      "hidden": false
+    },
+    "8": {
+      "note": [
+        "Some days only need warm light and quiet air.",
+        "I hope today gives you something soft to hold onto.",
+        "Every lantern here is just a small way of choosing you.",
+        "Rest whenever you want; nothing here asks anything of you.",
+        "Eleven days, leading softly to yours."
+      ]
+    }
+  },
+  "birthday": {
+    "letter": [
+      "Today is yours, Ainain — the eleventh day the whole valley has been waiting to light up for.",
+      "You deserve days that feel warm without asking you to be anything other than yourself, and evenings where everything noisy stays outside the window.",
+      "Happy birthday. May today feel light, unhurried, and full of small comforts."
+    ],
+    "age": ""
+  },
+  "daily": [
+    "A quiet star added for tonight.",
+    "Warm windows, slow snow, and no rush at all.",
+    "December is still yours to take slowly.",
+    "A little more snow on the valley eaves.",
+    "You can tap the moon anytime to revisit any door.",
+    "Warm kahwa weather, even through the screen.",
+    "Just a small lantern still lit for you."
+  ]
+}

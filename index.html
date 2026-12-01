@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b1224">
+  <title>Ainain's December</title>
+  <link rel="icon" href="assets/illustrations/lantern.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <main id="theatre" class="theatre" aria-label="Ainain's December winter valley calendar">
+    <!-- Sky & snow particle canvas -->
+    <canvas id="sky-canvas" class="sky-canvas" aria-hidden="true"></canvas>
+
+    <!-- Paper texture overlay -->
+    <div class="paper-grain" aria-hidden="true"></div>
+
+    <!-- Header copy -->
+    <header class="valley-header">
+      <h1 class="valley-title">Ainain's December</h1>
+      <p id="valley-subtitle" class="valley-subtitle"><em>(today's door glows; the rest wait)</em></p>
+    </header>
+
+    <!-- Tiny corner moon with 11 stars -->
+    <button
+      id="moon-button"
+      class="moon-button"
+      type="button"
+      aria-label="Moon countdown and unlocked doors"
+      aria-expanded="false"
+      aria-controls="moon-drawer"
+    >
+      <svg class="moon-svg" viewBox="0 0 120 120" width="92" height="92" aria-hidden="true">
+        <defs>
+          <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#f7dfa5" stop-opacity="0.34"/>
+            <stop offset="100%" stop-color="#f7dfa5" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="72" cy="48" r="42" fill="url(#moonGlow)"/>
+        <!-- Paper-cut crescent moon -->
+        <path
+          d="M78 24 C63 25, 53 38, 55 53 C57 67, 70 76, 85 73 C73 79, 58 75, 50 64 C42 52, 44 36, 54 27 C61 21, 70 20, 78 24 Z"
+          fill="#f7e5b7"
+          stroke="#e8cf8e"
+          stroke-width="0.8"
+        />
+        <!-- 11 countdown stars arranged around the moon -->
+        <g id="moon-stars" class="moon-stars"></g>
+      </svg>
+    </button>
+
+    <!-- Eleven sky lanterns (populated by main.js) -->
+    <nav id="lantern-sky" class="lantern-sky" aria-label="December doors"></nav>
+
+    <!-- Layered paper-theatre Kashmir diorama -->
+    <div class="diorama" aria-hidden="true">
+      <!-- Layer 1: Distant mountains -->
+      <svg class="diorama-layer layer-far" data-depth="0.08" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <linearGradient id="mtnFar" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1d2c4d"/>
+            <stop offset="100%" stop-color="#121d36"/>
+          </linearGradient>
+          <linearGradient id="snowCap" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#d7e1f2" stop-opacity="0.48"/>
+            <stop offset="100%" stop-color="#6b80a8" stop-opacity="0.1"/>
+          </linearGradient>
+          <filter id="paperShadow" x="-10%" y="-10%" width="120%" height="130%">
+            <feDropShadow dx="0" dy="-4" stdDeviation="6" flood-color="#050914" flood-opacity="0.65"/>
+          </filter>
+        </defs>
+        <path
+          d="M-40 520 L-40 270 L110 180 L235 235 L390 135 L540 220 L685 150 L820 215 L985 140 L1140 225 L1240 190 L1240 520 Z"
+          fill="url(#mtnFar)"
+          filter="url(#paperShadow)"
+        />
+        <!-- Soft moonlit snow ridges -->
+        <path
+          d="M390 135 L435 170 L398 168 L365 182 L345 168 Z M685 150 L728 182 L690 176 L660 192 L644 176 Z M985 140 L1035 178 L992 174 L956 188 L940 172 Z M110 180 L152 212 L114 206 L82 218 Z"
+          fill="url(#snowCap)"
+        />
+      </svg>
+
+      <!-- Layer 2: Mid valley hills -->
+      <svg class="diorama-layer layer-mid" data-depth="0.16" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <linearGradient id="mtnMid" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#192744"/>
+            <stop offset="100%" stop-color="#0e172c"/>
+          </linearGradient>
+        </defs>
+        <path
+          d="M-40 460 L-40 285 Q180 220 380 275 Q600 325 830 250 Q1030 215 1240 265 L1240 460 Z"
+          fill="url(#mtnMid)"
+          filter="url(#paperShadow)"
+        />
+        <!-- Distant pine silhouettes -->
+        <g fill="#0c1427" opacity="0.72">
+          <polygon points="150,256 160,228 170,256"/>
+          <polygon points="168,258 176,236 184,258"/>
+          <polygon points="880,248 890,220 900,248"/>
+          <polygon points="902,246 914,212 926,246"/>
+          <polygon points="928,250 936,228 944,250"/>
+        </g>
+      </svg>
+
+      <!-- Layer 3: Frozen Lake, Shikara, Snowbanks & Wooden Kashmir House -->
+      <svg class="diorama-layer layer-valley" data-depth="0.25" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <linearGradient id="frozenLake" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1c2d4a"/>
+            <stop offset="55%" stop-color="#273c5e"/>
+            <stop offset="100%" stop-color="#16233d"/>
+          </linearGradient>
+          <linearGradient id="snowBank" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#d5e0f0"/>
+            <stop offset="45%" stop-color="#9fb3cf"/>
+            <stop offset="100%" stop-color="#607596"/>
+          </linearGradient>
+          <linearGradient id="snowGold" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f7dfb3"/>
+            <stop offset="55%" stop-color="#cfa976"/>
+            <stop offset="100%" stop-color="#756159"/>
+          </linearGradient>
+          <radialGradient id="windowSpill" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#f5ba5c" stop-opacity="0.48"/>
+            <stop offset="65%" stop-color="#f5ba5c" stop-opacity="0.14"/>
+            <stop offset="100%" stop-color="#f5ba5c" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="houseGlow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffdfa0"/>
+            <stop offset="100%" stop-color="#eb9f3c"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Frozen Dal Lake -->
+        <path d="M0 315 Q320 296 640 312 Q940 326 1200 304 L1200 420 L0 420 Z" fill="url(#frozenLake)"/>
+        <!-- Subtle ice shimmer lines -->
+        <g stroke="#b8cde8" stroke-opacity="0.18" stroke-linecap="round">
+          <line x1="210" y1="342" x2="365" y2="342" stroke-width="1.4"/>
+          <line x1="260" y1="358" x2="430" y2="358" stroke-width="1"/>
+          <line x1="760" y1="350" x2="940" y2="350" stroke-width="1.2"/>
+          <line x1="510" y1="372" x2="670" y2="372" stroke-width="1"/>
+        </g>
+
+        <!-- Resting Shikara on the frozen lake -->
+        <g class="shikara-group" transform="translate(765, 312)">
+          <!-- Ice reflection -->
+          <ellipse cx="78" cy="33" rx="68" ry="6" fill="#0d1629" opacity="0.45"/>
+          <!-- Hull -->
+          <path d="M0 24 Q24 34 78 33 Q132 34 160 17 L146 21 Q124 27 78 27 Q32 27 12 22 Z" fill="#2c1d18" stroke="#4d352c" stroke-width="0.9"/>
+          <!-- Canopy posts & draped wooden canopy -->
+          <line x1="48" y1="24" x2="52" y2="6" stroke="#4d352c" stroke-width="1.6"/>
+          <line x1="108" y1="24" x2="104" y2="6" stroke="#4d352c" stroke-width="1.6"/>
+          <path d="M42 9 Q78 -2 114 9 L110 14 Q78 7 46 14 Z" fill="#4f2924" stroke="#7d4a3d" stroke-width="0.9"/>
+          <!-- Tiny lantern on the prow -->
+          <circle cx="14" cy="19" r="2.2" fill="#f3bd60"/>
+          <circle cx="14" cy="19" r="8" fill="#f3bd60" opacity="0.22"/>
+        </g>
+
+        <!-- Snowbanks framing left & right foreground -->
+        <path class="snow-surface" d="M-20 420 L-20 318 Q130 282 295 304 Q430 322 520 356 Q340 398 160 420 Z" fill="url(#snowBank)" filter="url(#paperShadow)"/>
+        <path class="snow-surface" d="M1220 420 L1220 324 Q1095 292 985 316 Q910 336 860 364 Q1010 396 1220 420 Z" fill="url(#snowBank)" filter="url(#paperShadow)"/>
+        <!-- Foreground snow rim -->
+        <path class="snow-surface" d="M-20 420 L-20 385 Q240 364 560 386 Q880 406 1220 374 L1220 420 Z" fill="url(#snowBank)" opacity="0.92"/>
+
+        <!-- Warm light spill on the snow from the house -->
+        <ellipse cx="325" cy="316" rx="110" ry="32" fill="url(#windowSpill)"/>
+
+        <!-- Small wooden Kashmir house -->
+        <g transform="translate(245, 224)" filter="url(#paperShadow)">
+          <!-- Stone foundation -->
+          <rect x="20" y="64" width="124" height="20" rx="2" fill="#2c3345"/>
+          <!-- Timber walls -->
+          <rect x="24" y="28" width="116" height="40" fill="#3a271f" stroke="#241712" stroke-width="1"/>
+          <!-- Timber plank lines -->
+          <line x1="24" y1="40" x2="140" y2="40" stroke="#291b15" stroke-width="0.8"/>
+          <line x1="24" y1="53" x2="140" y2="53" stroke="#291b15" stroke-width="0.8"/>
+          <!-- Chimney & faint curl of smoke -->
+          <rect x="108" y="-8" width="14" height="28" fill="#46332c"/>
+          <path class="chimney-smoke" d="M115 -10 Q110 -24 120 -35 Q128 -44 118 -56" fill="none" stroke="#c8d6eb" stroke-width="2" stroke-linecap="round" opacity="0.28"/>
+          <!-- Pitched Kashmir roof + snow -->
+          <polygon points="8,32 82,-6 156,32" fill="#291d19"/>
+          <path d="M6 31 L82 -8 L158 31 Q146 37 132 32 Q108 26 82 4 Q56 26 32 32 Q18 37 6 31 Z" fill="#dce6f5"/>
+          <!-- Warm arched Kashmiri lattice windows -->
+          <g>
+            <path d="M40 56 L40 42 Q49 34 58 42 L58 56 Z" fill="url(#houseGlow)"/>
+            <line x1="49" y1="36" x2="49" y2="56" stroke="#472b19" stroke-width="1.2"/>
+            <line x1="40" y1="47" x2="58" y2="47" stroke="#472b19" stroke-width="1.2"/>
+
+            <path d="M104 56 L104 42 Q113 34 122 42 L122 56 Z" fill="url(#houseGlow)"/>
+            <line x1="113" y1="36" x2="113" y2="56" stroke="#472b19" stroke-width="1.2"/>
+            <line x1="104" y1="47" x2="122" y2="47" stroke="#472b19" stroke-width="1.2"/>
+
+            <!-- Small wooden door -->
+            <rect x="74" y="42" width="16" height="26" rx="1.5" fill="#543628" stroke="#291a12" stroke-width="1"/>
+            <circle cx="86" cy="55" r="1.2" fill="#eab55b"/>
+          </g>
+        </g>
+      </svg>
+
+      <!-- Layer 4: Bare Chinar Trees with last amber leaves -->
+      <svg class="diorama-layer layer-trees" data-depth="0.34" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMax slice">
+        <!-- Left Chinar tree -->
+        <g transform="translate(-18, 95)" filter="url(#paperShadow)">
+          <path d="M58 415 C64 330, 74 265, 66 205 C60 155, 86 112, 118 74" fill="none" stroke="#1c1517" stroke-width="18" stroke-linecap="round"/>
+          <path d="M68 215 C112 184, 152 162, 198 134" fill="none" stroke="#1c1517" stroke-width="10" stroke-linecap="round"/>
+          <path d="M132 172 C158 140, 174 114, 192 84" fill="none" stroke="#1c1517" stroke-width="6" stroke-linecap="round"/>
+          <path d="M72 156 C46 118, 36 86, 28 48" fill="none" stroke="#1c1517" stroke-width="8" stroke-linecap="round"/>
+          <path d="M96 104 C126 78, 148 54, 166 26" fill="none" stroke="#1c1517" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M158 156 C188 152, 214 156, 240 144" fill="none" stroke="#1c1517" stroke-width="4.5" stroke-linecap="round"/>
+          <!-- Last amber & chinar-red leaves -->
+          <g class="tree-leaf leaf-a">
+            <path d="M196 134 L189 125 L199 124 L203 116 L207 125 L216 126 L208 134 L212 141 L202 138 L195 142 Z" fill="#d88934"/>
+          </g>
+          <g class="tree-leaf leaf-b">
+            <path d="M166 28 L161 21 L169 20 L172 13 L175 20 L182 22 L175 28 L178 33 L170 31 L165 34 Z" fill="#b8432e"/>
+          </g>
+          <g class="tree-leaf leaf-c">
+            <path d="M236 144 L231 138 L238 137 L241 131 L243 137 L250 139 L244 144 L246 149 L240 147 L235 150 Z" fill="#df9b43"/>
+          </g>
+          <g class="tree-leaf leaf-a">
+            <path d="M188 86 L184 80 L191 79 L193 73 L196 79 L202 81 L197 86 L199 91 L193 89 L188 92 Z" fill="#c76032"/>
+          </g>
+        </g>
+
+        <!-- Right Chinar tree -->
+        <g transform="translate(960, 115)" filter="url(#paperShadow)">
+          <path d="M188 400 C180 322, 168 250, 174 190 C178 145, 152 104, 118 66" fill="none" stroke="#181215" stroke-width="17" stroke-linecap="round"/>
+          <path d="M170 198 C130 166, 92 144, 52 114" fill="none" stroke="#181215" stroke-width="9.5" stroke-linecap="round"/>
+          <path d="M114 156 C92 128, 76 102, 60 72" fill="none" stroke="#181215" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M158 132 C180 96, 196 66, 204 34" fill="none" stroke="#181215" stroke-width="7.5" stroke-linecap="round"/>
+          <path d="M84 134 C56 130, 32 132, 10 120" fill="none" stroke="#181215" stroke-width="4.5" stroke-linecap="round"/>
+          <!-- Last amber leaves -->
+          <g class="tree-leaf leaf-b">
+            <path d="M52 114 L46 106 L55 105 L58 98 L61 105 L69 107 L62 113 L65 120 L57 117 L50 121 Z" fill="#d88934"/>
+          </g>
+          <g class="tree-leaf leaf-c">
+            <path d="M12 120 L7 114 L14 113 L17 107 L19 113 L26 115 L20 120 L22 125 L16 123 L11 126 Z" fill="#b8432e"/>
+          </g>
+          <g class="tree-leaf leaf-a">
+            <path d="M118 66 L113 59 L120 58 L123 51 L126 58 L133 60 L127 65 L129 71 L122 69 L117 72 Z" fill="#df9b43"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Locked door message -->
+    <div id="locked-toast" class="locked-toast" role="status" aria-live="polite" hidden>
+      Not yet. Good things take their time.
+    </div>
+
+    <!-- Moon drawer for revisiting unlocked doors (and after-birthday mode) -->
+    <aside id="moon-drawer" class="moon-drawer" aria-label="Unlocked doors" hidden>
+      <div class="moon-drawer-backdrop" data-close-drawer></div>
+      <div class="moon-drawer-sheet" role="dialog" aria-modal="true" aria-labelledby="moon-drawer-title">
+        <div class="moon-drawer-head">
+          <h2 id="moon-drawer-title" class="moon-drawer-title">Your December</h2>
+          <button type="button" class="drawer-close" data-close-drawer aria-label="Close list">&times;</button>
+        </div>
+        <p id="moon-drawer-note" class="moon-drawer-note"></p>
+        <div id="moon-drawer-grid" class="moon-drawer-grid"></div>
+      </div>
+    </aside>
+
+    <!-- Full-screen door mini-world overlay -->
+    <section
+      id="door-overlay"
+      class="door-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Door gift"
+      hidden
+    >
+      <div id="door-bloom" class="door-bloom" aria-hidden="true"></div>
+      <button id="door-close" class="door-close" type="button" aria-label="Close door">&times;</button>
+      <div id="door-stage" class="door-stage"></div>
+      <footer class="door-signature" aria-label="Signature">— Kamran</footer>
+    </section>
+  </main>
+
+  <script defer src="scripts/config.js"></script>
+  <script defer src="scripts/doors/01-frost.js"></script>
+  <script defer src="scripts/doors/02-kahwa.js"></script>
+  <script defer src="scripts/doors/03-letter.js"></script>
+  <script defer src="scripts/doors/04-snowman.js"></script>
+  <script defer src="scripts/doors/05-polaroids.js"></script>
+  <script defer src="scripts/doors/06-lantern.js"></script>
+  <script defer src="scripts/doors/07-radio.js"></script>
+  <script defer src="scripts/doors/08-chinar.js"></script>
+  <script defer src="scripts/doors/09-coupons.js"></script>
+  <script defer src="scripts/doors/10-stars.js"></script>
+  <script defer src="scripts/doors/11-birthday.js"></script>
+  <script defer src="scripts/main.js"></script>
+</body>
+</html>
